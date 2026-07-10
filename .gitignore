@@ -1,0 +1,20 @@
+# Build output
+build
+mkfs
+mkrom
+tags
+.ctags
+*.elf
+*.lst
+*.bin
+*.mcs
+*.img
+
+# Toolchains (downloaded locally, see README)
+xpack-riscv-none-elf-gcc-*/
+xpack-qemu-riscv-*/
+
+# Editor / IDE artifacts
+.cache/
+compile_commands.json
+.DS_Store

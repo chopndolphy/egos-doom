@@ -1,0 +1,4 @@
+CompileFlags:
+  Remove:
+    - -march=rv32ima_zicsr
+    - -mabi=ilp32

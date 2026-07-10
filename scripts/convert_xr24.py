@@ -17,6 +17,12 @@ except ImportError:
 # this constant MUST match LOGO_SCALE in earth/dev_ramfb.c.
 SCALE_DOWN = 2
 
+# Source image and converted output both live in the repo's assets/ folder
+# (this script lives in scripts/, so assets/ is a sibling of its parent).
+ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+DEFAULT_INPUT = ASSETS_DIR / "egos.png"
+DEFAULT_OUTPUT = ASSETS_DIR / "egos_logo.bin"
+
 
 def png_to_xr24(input_path: str, output_path: Optional[str] = None) -> None:
     src = Path(input_path)
@@ -54,8 +60,8 @@ def png_to_xr24(input_path: str, output_path: Optional[str] = None) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print(f"Usage: {sys.argv[0]} input.png [output.bin]")
-        sys.exit(1)
-
-    png_to_xr24(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
+    # Usage: python scripts/convert_xr24.py [input.png] [output.bin]
+    # With no arguments, regenerate assets/egos_logo.bin from assets/egos.png.
+    inp = sys.argv[1] if len(sys.argv) > 1 else str(DEFAULT_INPUT)
+    out = sys.argv[2] if len(sys.argv) > 2 else str(DEFAULT_OUTPUT)
+    png_to_xr24(inp, out)

@@ -15,8 +15,9 @@ DMX format layout:
 Vanilla Doom uses 11025 Hz mono. Source ports accept other rates.
 
 Usage:
-    python wav2dmx.py input.wav DSSHOTGN.lmp
-    python wav2dmx.py input.wav out.lmp -r 22050
+    python scripts/wav2dmx.py                       # regenerate assets/boot_sfx.lmp
+    python scripts/wav2dmx.py input.wav DSSHOTGN.lmp
+    python scripts/wav2dmx.py input.wav out.lmp -r 22050
 
 Dependencies:
     numpy (required)
@@ -28,8 +29,15 @@ import struct
 import sys
 import wave
 from math import gcd
+from pathlib import Path
 
 import numpy as np
+
+# Source wav and converted output both live in the repo's assets/ folder
+# (this script lives in scripts/, so assets/ is a sibling of its parent).
+ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+DEFAULT_INPUT = ASSETS_DIR / "oxp.wav"
+DEFAULT_OUTPUT = ASSETS_DIR / "boot_sfx.lmp"
 
 
 def read_wav(path):
@@ -118,8 +126,14 @@ def main():
         description="Convert a WAV file to Doom's DMX sound effect format.",
         epilog="Example: python wav2dmx.py shotgun.wav DSSHOTGN.lmp",
     )
-    parser.add_argument("input", help="input .wav file")
-    parser.add_argument("output", help="output DMX file (Doom sound lump)")
+    parser.add_argument(
+        "input", nargs="?", default=str(DEFAULT_INPUT),
+        help="input .wav file (default: assets/oxp.wav)",
+    )
+    parser.add_argument(
+        "output", nargs="?", default=str(DEFAULT_OUTPUT),
+        help="output DMX file (default: assets/boot_sfx.lmp)",
+    )
     parser.add_argument(
         "-r", "--rate", type=int, default=11025,
         help="output sample rate in Hz (default: 11025, what vanilla Doom uses)",

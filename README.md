@@ -56,8 +56,11 @@ Standing those five up required building out the rest of the OS underneath them.
 | **Image / build** | `tools/mkfs.c`, `library/elf/app.lds`, `Makefile` | Packs `DOOM1.WAD` + boot splash + boot chime into the disk image at fixed inodes; rebalances the user ELF layout to 512 K code / 512 K data so the Doom binary fits; bumps QEMU RAM 8 → 32 MiB and wires up the ramfb / virtio-kbd / virtio-snd devices. |
 | **Doom backend** | `doomgeneric/doomgeneric_egos.c` | Implements the five `DG_*` callbacks against the new syscalls and maps evdev key codes to Doom key values. |
 
-Host-side helpers `convert_xr24.py` and `wav2dmx.py` generate the boot-splash
-image and DMX boot chime that `mkfs` packs into the image.
+Host-side helpers `scripts/convert_xr24.py` and `scripts/wav2dmx.py` generate
+the boot-splash image (`assets/egos_logo.bin`) and DMX boot chime
+(`assets/boot_sfx.lmp`) that `mkfs` packs into the image. The converted assets
+are committed, so the build itself needs no Python — re-run the scripts (no
+arguments) only after editing the source `assets/egos.png` or `assets/oxp.wav`.
 
 ## Repository layout
 
@@ -68,6 +71,8 @@ apps/         # system servers + user programs (shell, benchmarks, ...)
 library/      # libc/newlib glue, filesystem, ELF loader, syscall wrappers
 doomgeneric/  # vendored doomgeneric + egos backend + OPL music (see NOTICE)
 tools/        # mkfs (builds the on-disk image)
+scripts/      # host-side asset converters (png -> XR24, wav -> DMX)
+assets/       # boot logo + chime: sources (egos.png, oxp.wav) + converted output
 Makefile      # top-level build + `make qemu`
 setup.sh      # downloads the RISC-V toolchain + QEMU for your platform
 env.sh        # puts the RISC-V toolchain + QEMU on your PATH

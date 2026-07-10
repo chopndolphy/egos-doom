@@ -10,6 +10,9 @@ tags
 *.mcs
 *.img
 
+# ...but the converted boot logo is a committed asset
+!assets/egos_logo.bin
+
 # Toolchains (downloaded by setup.sh, see README)
 xpack-riscv-none-elf-gcc-*
 xpack-qemu-riscv-*

@@ -15,7 +15,7 @@
 // Boot splash is stored on disk at 1/LOGO_SCALE of the screen resolution to
 // cut the number of disk blocks read at boot by LOGO_SCALE^2. We
 // nearest-neighbor upscale it back to full size in-place after loading.
-// Must match SCALE_DOWN in convert_xr24.py.
+// Must match SCALE_DOWN in scripts/convert_xr24.py.
 #define LOGO_SCALE 2
 #define LOGO_W     (SCREEN_W / LOGO_SCALE)
 #define LOGO_H     (SCREEN_H / LOGO_SCALE)

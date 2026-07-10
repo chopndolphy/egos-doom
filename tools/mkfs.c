@@ -138,8 +138,8 @@ static const char* find_doom1_wad(char* buf, size_t bufsz) {
 
 static const char* find_egos_logo(char* buf, size_t bufsz) {
     static const char* candidates[] = {
-        "../egos_logo.bin",
-        "egos_logo.bin",
+        "../assets/egos_logo.bin",
+        "assets/egos_logo.bin",
     };
     struct stat st;
     for (size_t i = 0; i < sizeof(candidates) / sizeof(candidates[0]); i++) {
@@ -154,8 +154,8 @@ static const char* find_egos_logo(char* buf, size_t bufsz) {
 
 static const char* find_boot_sfx(char* buf, size_t bufsz) {
     static const char* candidates[] = {
-        "../boot_sfx.lmp",
-        "boot_sfx.lmp",
+        "../assets/boot_sfx.lmp",
+        "assets/boot_sfx.lmp",
     };
     struct stat st;
     for (size_t i = 0; i < sizeof(candidates) / sizeof(candidates[0]); i++) {

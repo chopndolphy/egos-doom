@@ -10,9 +10,10 @@ tags
 *.mcs
 *.img
 
-# Toolchains (downloaded locally, see README)
-xpack-riscv-none-elf-gcc-*/
-xpack-qemu-riscv-*/
+# Toolchains (downloaded by setup.sh, see README)
+xpack-riscv-none-elf-gcc-*
+xpack-qemu-riscv-*
+*.tar.gz
 
 # Editor / IDE artifacts
 .cache/

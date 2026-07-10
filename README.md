@@ -69,53 +69,38 @@ library/      # libc/newlib glue, filesystem, ELF loader, syscall wrappers
 doomgeneric/  # vendored doomgeneric + egos backend + OPL music (see NOTICE)
 tools/        # mkfs (builds the on-disk image)
 Makefile      # top-level build + `make qemu`
+setup.sh      # downloads the RISC-V toolchain + QEMU for your platform
 env.sh        # puts the RISC-V toolchain + QEMU on your PATH
 ```
 
 ## Build & run
 
-**Requirements:** Linux, WSL, or macOS. The build uses a prebuilt RISC-V
-cross-compiler and a RISC-V build of QEMU from
-[xpack-dev-tools](https://github.com/xpack-dev-tools).
+**Requirements:** macOS (Intel or Apple Silicon) or Linux/WSL (x64 or arm64).
+You need `git`, `make`, a C compiler for host tools, and `curl` (or `wget`).
+The build uses a prebuilt RISC-V cross-compiler and a RISC-V build of QEMU from
+[xpack-dev-tools](https://github.com/xpack-dev-tools); `setup.sh` fetches the
+right build for your platform automatically.
 
-1. **Download the two toolchains** (versions this project was built with) and
-   unpack them into the repo root so their directory names match `env.sh`:
+```sh
+git clone <this-repo> egos-doom && cd egos-doom
+./setup.sh            # detects your OS/arch, downloads + verifies the toolchains
+source ./env.sh       # once per shell, from the repo root (puts them on PATH)
+make qemu             # cross-compile the OS + apps + Doom, then boot in QEMU
+```
 
-   - RISC-V GCC: `riscv-none-elf-gcc` **14.2.0-3** —
-     [releases](https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/tag/v14.2.0-3)
-   - RISC-V QEMU: `qemu-riscv` **8.2.2-1** —
-     [releases](https://github.com/xpack-dev-tools/qemu-riscv-xpack/releases/tag/v8.2.2-1)
+At the egos shell prompt, type `doomgeneric` to launch Doom. Quit QEMU with
+`Ctrl-a` then `x`.
 
-   ```sh
-   # from the repo root, after downloading the two tarballs here:
-   tar -zxvf xpack-riscv-none-elf-gcc-14.2.0-3-*.tar.gz
-   tar -zxvf xpack-qemu-riscv-8.2.2-1-*.tar.gz
-   ```
+`setup.sh` pins the exact toolchain versions this project was built with
+([RISC-V GCC 14.2.0-3](https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/tag/v14.2.0-3),
+[RISC-V QEMU 8.2.2-1](https://github.com/xpack-dev-tools/qemu-riscv-xpack/releases/tag/v8.2.2-1)),
+verifies their SHA-256 checksums, and unpacks them into the repo root (they're
+git-ignored). `env.sh` discovers them with a glob, so there's nothing to edit by
+hand. Windows users: run everything inside WSL.
 
-   On Linux/WSL the unpacked directories have a `-linux-x64` suffix — edit
-   `env.sh` accordingly (the file has both variants).
-
-2. **Set up the environment** (run once per shell, from the repo root):
-
-   ```sh
-   source ./env.sh
-   riscv-none-elf-gcc --version   # sanity check
-   qemu-system-riscv32 --version
-   ```
-
-3. **Build and run:**
-
-   ```sh
-   make          # cross-compile the OS + apps + Doom
-   make qemu     # boot egos-2k+ in QEMU
-   ```
-
-   You'll get the egos shell over the serial console and a QEMU display window.
-   Type `doomgeneric` at the shell to launch Doom. Quit QEMU with
-   `Ctrl-a` then `x`.
-
-> macOS may prompt for permission the first time the toolchain binaries run —
-> allow them (System Settings → Privacy & Security).
+> macOS may block the toolchain binaries on first run (Gatekeeper). Allow them
+> under System Settings → Privacy & Security, or run
+> `xattr -dr com.apple.quarantine xpack-*`.
 
 ## Results
 

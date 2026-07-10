@@ -3,6 +3,10 @@
 Porting [Doom](https://en.wikipedia.org/wiki/Doom_(1993_video_game)) to a tiny
 teaching operating system running on an emulated 32-bit RISC-V CPU.
 
+[![Doom running on egos-2k+ — click to watch the full demo](docs/doom.gif)](https://www.youtube.com/watch?v=Lx5DFdnfv7Q)
+
+▶ **[Watch the full demo on YouTube](https://www.youtube.com/watch?v=Lx5DFdnfv7Q)**
+
 egos-2k+ is a ~2,000-line microkernel-style OS (earth / grass / apps layers)
 built for a graduate Operating Systems course. Out of the box it boots to a
 shell over a serial console — no graphics, no input beyond the UART, no sound,
@@ -19,10 +23,6 @@ all on an emulated RV32 machine with 32 MiB of RAM.
 
 > _Course: Operating Systems Implementation (CS6640). This was an open-ended
 > final project built on top of the semester's lab work._
-
-<!-- TODO: add a screenshot / GIF of Doom running for the hero image, e.g.:
-![Doom running on egos-2k+](docs/doom.gif)
--->
 
 ---
 
